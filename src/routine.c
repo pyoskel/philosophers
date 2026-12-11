@@ -6,7 +6,7 @@
 /*   By: pabartoc <pabartoc@student.42heilbronn.    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/11 17:49:00 by pabartoc          #+#    #+#             */
-/*   Updated: 2026/12/11 17:49:02 by pabartoc         ###   ########.fr       */
+/*   Updated: 2026/12/11 18:49:21 by pabartoc         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -48,10 +48,12 @@ static void	eat_meal(t_philo *philo)
 	take_forks(philo);
 	pthread_mutex_lock(&philo->table->data_lock);
 	philo->last_meal_time = get_time_in_ms();
-	philo->meals_eaten++;
 	pthread_mutex_unlock(&philo->table->data_lock);
 	print_status(philo, "is eating");
 	precise_usleep(philo->table->time_to_eat, philo->table);
+	pthread_mutex_lock(&philo->table->data_lock);
+	philo->meals_eaten++;
+	pthread_mutex_unlock(&philo->table->data_lock);
 	pthread_mutex_unlock(philo->left_fork);
 	pthread_mutex_unlock(philo->right_fork);
 }
