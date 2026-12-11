@@ -61,6 +61,9 @@ void	clean_table(t_table *table);
 void	print_status(t_philo *philo, const char *status);
 void	*philo_routine(void *arg);
 
+/* monitor.c */
+void	monitor_simulation(t_table *table);
+
 /* utils.c */
 int		error_msg(const char *msg);
 long	philo_atol(const char *str);
