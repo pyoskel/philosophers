@@ -24,7 +24,8 @@ SRCS		= $(SRC_DIR)/main.c \
 			  $(SRC_DIR)/parsing.c \
 			  $(SRC_DIR)/utils.c \
 			  $(SRC_DIR)/init.c \
-			  $(SRC_DIR)/routine.c
+			  $(SRC_DIR)/routine.c \
+			  $(SRC_DIR)/monitor.c
 
 OBJS		= $(SRCS:.c=.o)
 
