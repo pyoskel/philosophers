@@ -70,12 +70,14 @@ static void	*single_philo(t_philo *philo)
 void	*philo_routine(void *arg)
 {
 	t_philo	*philo;
+	long	think;
 
 	philo = (t_philo *)arg;
 	if (philo->table->num_philos == 1)
 		return (single_philo(philo));
 	if (philo->id % 2 == 0)
 		usleep(1000);
+	think = (philo->table->time_to_eat * 2) - philo->table->time_to_sleep;
 	while (!is_sim_stopped(philo->table))
 	{
 		eat_meal(philo);
@@ -86,8 +88,8 @@ void	*philo_routine(void *arg)
 		if (is_sim_stopped(philo->table))
 			break ;
 		print_status(philo, "is thinking");
-		if (philo->table->num_philos % 2 != 0)
-			usleep(1000);
+		if (philo->table->num_philos % 2 != 0 && think > 0)
+			precise_usleep(think / 2, philo->table);
 	}
 	return (NULL);
 }
