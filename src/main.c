@@ -44,6 +44,7 @@ static int	start_simulation(t_table *table)
 		}
 		i++;
 	}
+	monitor_simulation(table);
 	join_threads(table, table->num_philos);
 	return (0);
 }
