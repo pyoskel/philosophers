@@ -57,9 +57,15 @@ int		parse_args(t_table *table, int ac, char **av);
 int		init_table(t_table *table);
 void	clean_table(t_table *table);
 
+/* routine.c */
+void	print_status(t_philo *philo, const char *status);
+void	*philo_routine(void *arg);
+
 /* utils.c */
 int		error_msg(const char *msg);
 long	philo_atol(const char *str);
 long	get_time_in_ms(void);
+bool	is_sim_stopped(t_table *table);
+void	precise_usleep(long duration_ms, t_table *table);
 
 #endif
