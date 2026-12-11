@@ -39,3 +39,26 @@ long	get_time_in_ms(void)
 		return (-1);
 	return ((tv.tv_sec * 1000L) + (tv.tv_usec / 1000L));
 }
+
+bool	is_sim_stopped(t_table *table)
+{
+	bool	stopped;
+
+	pthread_mutex_lock(&table->data_lock);
+	stopped = table->stop_sim;
+	pthread_mutex_unlock(&table->data_lock);
+	return (stopped);
+}
+
+void	precise_usleep(long duration_ms, t_table *table)
+{
+	long	start;
+
+	start = get_time_in_ms();
+	while (!is_sim_stopped(table))
+	{
+		if (get_time_in_ms() - start >= duration_ms)
+			break ;
+		usleep(500);
+	}
+}
